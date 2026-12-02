@@ -21,12 +21,21 @@ jobs:
 
       - name: Run generate_markdown_report.py
         run: |
-          python generate_markdown_report.py
+          python generate_markdown_report.py --input results.json
 
       - name: Commit & Push results
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add generated_report.md
-          git commit -m "Auto update analysis report (`date`)" || echo "Nothing to commit"
+          git add -- generated_report.md
+          diff_status=0
+          git diff --cached --quiet -- generated_report.md || diff_status=$?
+          if [ "$diff_status" -eq 0 ]; then
+            echo "Generated report is up to date."
+            exit 0
+          fi
+          if [ "$diff_status" -ne 1 ]; then
+            exit "$diff_status"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update generated analysis report"
           git push
