@@ -5,6 +5,11 @@ Read only for pipeline/report-generation work. These output goals do not require
 [AGENTS.md](../AGENTS.md) governs authorization, stopping, scope and current
 verification commands. This reference adds no authority.
 
+The published `generated_report.md` uses the narrative fields in the root
+`results.json`. Run `python generate_markdown_report.py --input results.json` to
+reproduce it. The analysis pipeline stores its numeric results in
+`output/results.json`.
+
 # Codex Instructions
 
 ## 実行コマンド（パイプライン変更時のみ）
