@@ -28,6 +28,18 @@ Our algorithms, inspired by this spirit, remain adaptive and resonant—never lo
 
 ---
 
+## Local Python setup
+
+Create a project environment with Python 3.11. On Windows, run these commands from the repository root.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover
+```
+
+On macOS or Linux, create the environment with `python3.11 -m venv .venv` and use `.venv/bin/python` for the install and test commands. If your existing clone uses the previously tracked `.venv`, save the output of its `python -m pip freeze` before updating so you can restore any additional packages.
+
 ## 🚀 Technical Highlights
 
 1. **Universal & region-agnostic:** Plug in any coordinates, any legend, any data source.
